@@ -1,10 +1,10 @@
 # Account Management · Pantalla de movimientos
 
-Pantalla en React, TypeScript y Vite para consultar los movimientos de un día bancario y registrar abonos y cargos. Consume la API del [repositorio backend](https://github.com/Bellota22/account-management-backend).
+Pantalla en React, TypeScript y Vite para consultar los movimientos de un día bancario y registrar abonos y cargos. Consume la API del <a href="https://github.com/Bellota22/account-management-backend" target="_blank" rel="noopener noreferrer">repositorio backend</a>.
 
 La interfaz está organizada por funcionalidad (**Vertical Slicing**): todo lo de movimientos vive en `src/features/movements/`, separado de los componentes visuales reutilizables de `src/components/ui/`.
 
-- **Backend:** [account-management-backend](https://github.com/Bellota22/account-management-backend)
+- **Backend:** <a href="https://github.com/Bellota22/account-management-backend" target="_blank" rel="noopener noreferrer">account-management-backend</a>
 - **Swagger:** `http://localhost:3000/docs`
 - **Día del enunciado:** cuenta `104020010`, fecha `2026-11-16`
 
