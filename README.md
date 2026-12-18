@@ -10,7 +10,20 @@ La interfaz está organizada por funcionalidad (**Vertical Slicing**): todo lo d
 
 ## Arquitectura
 
-![Arquitectura del frontend](./docs/architecture.svg)
+```mermaid
+flowchart LR
+  PAGE["Movements.tsx"] -->|"GET /v1/account-days"| API["api.ts"]
+  PAGE -->|"día OPEN"| FORM["MovementForm.tsx"]
+  FORM --> INPUT["CurrencyInput.tsx"]
+  FORM --> MONEY["money.ts"]
+  FORM -->|"POST movimiento"| API
+  API -->|"proxy de Vite /v1"| BACKEND["Backend NestJS"]
+
+  classDef slice fill:#ffffff,stroke:#0f766e,color:#0f172a
+  classDef external fill:#f0fdfa,stroke:#0f766e,color:#0f172a
+  class PAGE,FORM,INPUT,MONEY,API slice
+  class BACKEND external
+```
 
 Los componentes visuales (`CurrencyInput` y `Button`) reciben datos y callbacks; `Movements` y `MovementForm` concentran el estado de la consulta y del formulario.
 
