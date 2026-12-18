@@ -8,6 +8,28 @@ La interfaz está organizada por funcionalidad (**Vertical Slicing**): todo lo d
 - **Swagger:** `http://localhost:3000/docs`
 - **Día del enunciado:** cuenta `104020010`, fecha `2026-11-16`
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+  subgraph Slice["features/movements (Vertical Slice)"]
+    PAGE["Movements.tsx (pantalla, consulta y estados)"]
+    FORM["MovementForm.tsx (formulario y mutación)"]
+    INPUT["CurrencyInput.tsx (presentación del monto)"]
+    MONEY["money.ts (conversión soles → centavos)"]
+    API["api.ts (cliente HTTP)"]
+  end
+  BACKEND["Backend NestJS"]
+  PAGE -->|"GET /v1/account-days"| API
+  PAGE -->|"día OPEN · React.lazy + Suspense"| FORM
+  FORM --> INPUT
+  FORM --> MONEY
+  FORM -->|"POST /v1/.../movements"| API
+  API -->|"proxy de Vite /v1"| BACKEND
+```
+
+Los componentes visuales (`CurrencyInput` y `Button`) reciben datos y callbacks; `Movements` y `MovementForm` concentran el estado de la consulta y del formulario.
+
 ## Stack
 
 - React 19 + TypeScript + Vite
