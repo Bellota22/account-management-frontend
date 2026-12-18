@@ -3,11 +3,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { addMovement } from "./api";
+import { CurrencyInput } from "./CurrencyInput";
 import { parseCents } from "./money";
 
 export function MovementForm() {
   const client = useQueryClient();
   const [invalid, setInvalid] = useState(false);
+  const [amount, setAmount] = useState("");
   const save = useMutation({ mutationFn: addMovement });
   return (
     <form
@@ -16,7 +18,7 @@ export function MovementForm() {
         event.preventDefault();
         const form = event.currentTarget;
         const fields = new FormData(form);
-        const amountInCents = parseCents(String(fields.get("amount")));
+        const amountInCents = parseCents(amount);
         const description = String(fields.get("description")).trim();
         save.reset();
         if (!amountInCents || !description) {
@@ -33,6 +35,7 @@ export function MovementForm() {
           {
             onSuccess: async () => {
               form.reset();
+              setAmount("");
               await client.invalidateQueries({ queryKey: ["day"] });
             },
           },
@@ -65,20 +68,12 @@ export function MovementForm() {
           <label className="block" htmlFor="amount">
             Monto (S/)
           </label>
-          <input
-            id="amount"
-            name="amount"
-            className="field"
-            inputMode="decimal"
-            required
-            placeholder="Ej. 250,00"
-            aria-describedby="amount-help"
-          />
+          <CurrencyInput value={amount} onValueChange={setAmount} />
           <p
             id="amount-help"
             className="mt-1.5 text-xs font-normal text-slate-600"
           >
-            Escribí soles: 100 centavos = S/ 1,00. Ej.: 250,00.
+            Ingresá soles; los centavos se completan automáticamente.
           </p>
         </div>
         <label className="block">

@@ -28,6 +28,7 @@ afterEach(() => {
 });
 it("parses positive soles without rounding", () => {
   expect(parseCents("1.15")).toBe(115);
+  expect(parseCents("1,250.50")).toBe(125050);
   expect(parseCents("0,01")).toBe(1);
   expect(parseCents("250")).toBe(25000);
   for (const value of ["0", "-1", "1.234", "1e2", "", "9007199254740992"])
@@ -47,6 +48,16 @@ it("shows loading, server error and an empty list on retry", async () => {
   expect(await screen.findByText("No existe el día.")).toBeVisible();
   await user.click(screen.getByText("Reintentar"));
   expect(await screen.findByText("Todavía no hay movimientos")).toBeVisible();
+});
+it("fills cents and separates thousands automatically", async () => {
+  api.mockResolvedValueOnce(Response.json(day));
+  const user = mount();
+  const amount = await screen.findByLabelText("Monto (S/)");
+  await user.type(amount, "250");
+  expect(amount).toHaveValue("250.00");
+  await user.clear(amount);
+  await user.type(amount, "1250.5");
+  expect(amount).toHaveValue("1,250.50");
 });
 it("preserves rejected input and only displays confirmed movements", async () => {
   const movement = { kind: "DEBIT", description: "Pago", amountInCents: 115 };
@@ -68,7 +79,7 @@ it("preserves rejected input and only displays confirmed movements", async () =>
     );
   const user = mount();
   await user.click(await screen.findByText("Cargo"));
-  await user.type(screen.getByLabelText(/Monto/), "1,15");
+  await user.type(screen.getByLabelText(/Monto/), "1.15");
   await user.type(screen.getByLabelText("Descripción"), "Pago");
   await user.click(screen.getByText("Registrar movimiento"));
   expect(screen.getByText(/Registrando/).closest("button")).toBeDisabled();

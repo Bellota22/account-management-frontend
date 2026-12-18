@@ -14,7 +14,8 @@
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-number-format": "5.4.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
