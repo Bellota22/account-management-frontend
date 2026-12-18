@@ -61,16 +61,26 @@ export function MovementForm() {
             </label>
           ))}
         </div>
-        <label className="block">
-          Monto (S/)
+        <div>
+          <label className="block" htmlFor="amount">
+            Monto (S/)
+          </label>
           <input
+            id="amount"
             name="amount"
             className="field"
             inputMode="decimal"
             required
-            placeholder="0.00"
+            placeholder="Ej. 250,00"
+            aria-describedby="amount-help"
           />
-        </label>
+          <p
+            id="amount-help"
+            className="mt-1.5 text-xs font-normal text-slate-600"
+          >
+            Escribí soles: 100 centavos = S/ 1,00. Ej.: 250,00.
+          </p>
+        </div>
         <label className="block">
           Descripción
           <input
