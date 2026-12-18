@@ -59,6 +59,20 @@ it("fills cents and separates thousands automatically", async () => {
   await user.type(amount, "1250.5");
   expect(amount).toHaveValue("1,250.50");
 });
+it("shows closed day and hides the registration form", async () => {
+  api.mockResolvedValueOnce(Response.json({ ...day, status: "CLOSED" }));
+  mount();
+  expect(
+    await screen.findByText("Día cerrado", { selector: "h2" }),
+  ).toBeVisible();
+  expect(
+    screen.getByText(
+      "Este día ya no admite nuevos movimientos ni otro cierre.",
+    ),
+  ).toBeVisible();
+  expect(screen.queryByLabelText("Monto (S/)")).toBeNull();
+  expect(screen.queryByText("Registrar movimiento")).toBeNull();
+});
 it("preserves rejected input and only displays confirmed movements", async () => {
   const movement = { kind: "DEBIT", description: "Pago", amountInCents: 115 };
   let rejectSave!: (r: Response) => void;

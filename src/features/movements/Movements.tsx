@@ -3,6 +3,7 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Landmark,
+  Lock,
   ReceiptText,
 } from "lucide-react";
 import { Button } from "../../components/ui/button";
@@ -107,10 +108,18 @@ export function Movements() {
               <MovementList items={day.data.movements} />
             </section>
           </section>
-          {day.data.status === "OPEN" && (
+          {day.data.status === "OPEN" ? (
             <Suspense fallback={<p role="status">Cargando formulario…</p>}>
               <MovementForm />
             </Suspense>
+          ) : (
+            <aside role="status" className="panel space-y-3">
+              <Lock size={24} className="text-teal-800" />
+              <h2 className="text-xl font-semibold">Día cerrado</h2>
+              <p className="text-slate-600">
+                Este día ya no admite nuevos movimientos ni otro cierre.
+              </p>
+            </aside>
           )}
         </div>
       )}
